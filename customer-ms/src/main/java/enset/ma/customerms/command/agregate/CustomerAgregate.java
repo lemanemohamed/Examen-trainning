@@ -4,6 +4,7 @@ import enset.ma.customerms.command.comands.CommandCreatCustomer;
 import enset.ma.customerms.command.comands.CommandUpdateCustomer;
 import enset.ma.customerms.command.comands.DeleteCustomerCommand;
 import enset.ma.customerms.events.CreatCustomerEvent;
+import enset.ma.customerms.events.DeleteCustomerEvent;
 import enset.ma.customerms.events.UpdateCustomerEvent;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;

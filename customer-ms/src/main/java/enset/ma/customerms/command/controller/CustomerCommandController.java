@@ -43,7 +43,7 @@ public class CustomerCommandController {
 
     }
     @DeleteMapping("/delete/{id}")
-    public CompletableFuture<String>  deletecustomer(@PathVariable String customerid){
+    public CompletableFuture<String> deletecustomer(@RequestParam String customerid){
         CompletableFuture<String> send = commandGateway.send(new DeleteCustomerCommand(
                 customerid
         ));
