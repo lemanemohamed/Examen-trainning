@@ -2,6 +2,7 @@ package enset.ma.customerms.command.agregate;
 
 import enset.ma.customerms.command.comands.CommandCreatCustomer;
 import enset.ma.customerms.command.comands.CommandUpdateCustomer;
+import enset.ma.customerms.command.comands.DeleteCustomerCommand;
 import enset.ma.customerms.events.CreatCustomerEvent;
 import enset.ma.customerms.events.UpdateCustomerEvent;
 import lombok.AllArgsConstructor;
@@ -46,6 +47,11 @@ public class CustomerAgregate {
     @EventSourcingHandler
     public void handlUpdateCustomerEvent(UpdateCustomerEvent updateCustomerEvent){
         customerid=updateCustomerEvent.id();
-
+    }
+    @CommandHandler
+    public void deletecustomer(DeleteCustomerCommand deleteCustomerCommand){
+        AggregateLifecycle.apply(new DeleteCustomerEvent(
+                deleteCustomerCommand.customerId()
+        ));
     }
 }

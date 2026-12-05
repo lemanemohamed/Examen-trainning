@@ -1,6 +1,7 @@
 package enset.ma.customerms.query.eventhandler;
 
 import enset.ma.customerms.events.CreatCustomerEvent;
+import enset.ma.customerms.events.DeleteCustomerEvent;
 import enset.ma.customerms.events.UpdateCustomerEvent;
 import enset.ma.customerms.query.doa.CustomerRepo;
 import enset.ma.customerms.query.entities.Customer;
@@ -32,5 +33,9 @@ public class CustomerEventHandler {
                 updateCustomerEvent.email(),
                 updateCustomerEvent.tel()
         ));
+    }
+    @EventHandler
+    public void deletecustomer(DeleteCustomerEvent deleteCustomerEvent){
+        customerRepo.deleteById(deleteCustomerEvent.customerid());
     }
 }
