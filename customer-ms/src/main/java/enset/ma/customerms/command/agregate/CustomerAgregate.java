@@ -44,8 +44,8 @@ public class CustomerAgregate {
         ));
     }
     @EventSourcingHandler
-    public void handlCustomerCreateEvent(CreatCustomerEvent creatCustomerEvent){
-        customerid=creatCustomerEvent.id();
+    public void handlUpdateCustomerEvent(UpdateCustomerEvent updateCustomerEvent){
+        customerid=updateCustomerEvent.id();
 
     }
 }
