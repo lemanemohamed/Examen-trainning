@@ -2,6 +2,7 @@ package enset.ma.customerms.command.controller;
 
 import enset.ma.customerms.command.comands.CommandCreatCustomer;
 import enset.ma.customerms.command.comands.CommandUpdateCustomer;
+import enset.ma.customerms.command.comands.DeleteCustomerCommand;
 import enset.ma.customerms.command.dtos.CreatCustomer;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.commandhandling.gateway.CommandGateway;
@@ -40,5 +41,12 @@ public class CustomerCommandController {
         ));
         return send;
 
+    }
+    @DeleteMapping("/delete/{id}")
+    public CompletableFuture<String>  deletecustomer(@PathVariable String customerid){
+        CompletableFuture<String> send = commandGateway.send(new DeleteCustomerCommand(
+                customerid
+        ));
+        return send;
     }
 }
