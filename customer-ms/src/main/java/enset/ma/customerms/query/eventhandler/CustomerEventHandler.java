@@ -1,6 +1,7 @@
 package enset.ma.customerms.query.eventhandler;
 
 import enset.ma.customerms.events.CreatCustomerEvent;
+import enset.ma.customerms.events.UpdateCustomerEvent;
 import enset.ma.customerms.query.doa.CustomerRepo;
 import enset.ma.customerms.query.entities.Customer;
 import lombok.RequiredArgsConstructor;
@@ -21,5 +22,15 @@ public class CustomerEventHandler {
                 creatCustomerEvent.email(),
                 creatCustomerEvent.tel()
                 ));
+    }
+    @EventHandler
+    public void updatecustomerevent(UpdateCustomerEvent updateCustomerEvent ){
+        customerRepo.save(new Customer(
+                updateCustomerEvent.id(),
+                updateCustomerEvent.name(),
+                updateCustomerEvent.address(),
+                updateCustomerEvent.email(),
+                updateCustomerEvent.tel()
+        ));
     }
 }

@@ -25,4 +25,5 @@ public class CustomerQweryController {
         CompletableFuture<CustomerResponseDTO> query = queryGateway.query(new GetAllCustomersQuery(), CustomerResponseDTO.class);
         return  query;
     }
+
 }
