@@ -1,11 +1,13 @@
 package enset.ma.inventoryms.command.controllers;
 
 import enset.ma.inventoryms.command.commands.CreateProdCommande;
+import enset.ma.inventoryms.command.commands.UpdateProdCommande;
 import enset.ma.inventoryms.command.dtos.ProductDto;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
@@ -25,6 +27,16 @@ public class ProductcommandController {
                 productDto.price(),
                 productDto.quantity(),
                 productDto.categoryid()
+        ));
+        return send;
+    }
+    @PostMapping("/updatecreate/{id}")
+    public CompletableFuture<String>  updateproduct(ProductDto productDto, @RequestParam String id){
+        CompletableFuture<String> send = commandGateway.send(new UpdateProdCommande(
+                id,
+                productDto.name(),
+                productDto.price(),
+                productDto.quantity()
         ));
         return send;
     }

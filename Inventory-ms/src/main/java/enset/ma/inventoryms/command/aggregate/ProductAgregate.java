@@ -1,7 +1,9 @@
 package enset.ma.inventoryms.command.aggregate;
 
 import enset.ma.inventoryms.command.commands.CreateProdCommande;
+import enset.ma.inventoryms.command.commands.UpdateProdCommande;
 import enset.ma.inventoryms.event.CreateProductEvent;
+import enset.ma.inventoryms.event.UpdateProductEvent;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.axonframework.commandhandling.CommandHandler;
@@ -28,6 +30,20 @@ public class ProductAgregate {
     @EventSourcingHandler
     public void hanlercreateProdEvent(CreateProductEvent createProductEvent){
         productId=createProductEvent.id();
+    }
+    @CommandHandler
+    public void updateprod(UpdateProdCommande updateProdCommande){
+        AggregateLifecycle.apply(new UpdateProductEvent(
+                updateProdCommande.id(),
+                updateProdCommande.name(),
+                updateProdCommande.price(),
+                updateProdCommande.quantity()
+
+        ));
+    }
+    @EventSourcingHandler
+    public void hanlerupdateProdEvent(UpdateProductEvent updateProductEvent){
+        productId=updateProductEvent.id();
     }
 
 }
