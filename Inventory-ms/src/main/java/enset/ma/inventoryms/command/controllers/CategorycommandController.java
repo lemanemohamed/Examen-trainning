@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 @RequiredArgsConstructor
 @RequestMapping("/api/inventory-ms/category")
 public class CategorycommandController {
-    private CommandGateway commandGateway;
+    private final CommandGateway commandGateway;
     @PostMapping("/create")
     public CompletableFuture<String>  createcategory(@RequestBody Categorydto categorydto){
         CompletableFuture<String> send = commandGateway.send(new CreateCategoryCommand(
