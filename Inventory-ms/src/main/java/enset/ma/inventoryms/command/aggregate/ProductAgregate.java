@@ -22,7 +22,7 @@ public class ProductAgregate {
                 createProdCommande.name(),
                 createProdCommande.price(),
                 createProdCommande.quantity(),
-                createProdCommande.category()
+                createProdCommande.categoryId()
         ));
     }
     @EventSourcingHandler

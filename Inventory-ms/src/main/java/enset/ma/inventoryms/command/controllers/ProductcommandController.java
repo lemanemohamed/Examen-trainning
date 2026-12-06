@@ -24,7 +24,7 @@ public class ProductcommandController {
                 productDto.name(),
                 productDto.price(),
                 productDto.quantity(),
-                productDto.category()
+                productDto.categoryid()
         ));
         return send;
     }
