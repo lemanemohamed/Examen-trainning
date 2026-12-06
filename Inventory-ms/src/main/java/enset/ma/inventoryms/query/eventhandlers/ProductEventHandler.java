@@ -1,0 +1,27 @@
+package enset.ma.inventoryms.query.eventhandlers;
+
+import enset.ma.inventoryms.event.CreateCommandCategoryEvent;
+import enset.ma.inventoryms.event.CreateProductEvent;
+import enset.ma.inventoryms.query.dao.Productrepo;
+import enset.ma.inventoryms.query.entities.Category;
+import enset.ma.inventoryms.query.entities.Product;
+import lombok.RequiredArgsConstructor;
+import org.axonframework.eventhandling.EventHandler;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class ProductEventHandler {
+    private final Productrepo productrepo;
+    @EventHandler
+    public void createProduct(CreateProductEvent createProductEvent){
+        Product product=new Product(
+                createProductEvent.id(),
+                createProductEvent.name(),
+                createProductEvent.price(),
+                createProductEvent.quantity(),
+                createProductEvent.category()
+        );
+        productrepo.save(product);
+    }
+}

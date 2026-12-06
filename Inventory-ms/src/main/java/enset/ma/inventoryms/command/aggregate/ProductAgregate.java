@@ -1,0 +1,33 @@
+package enset.ma.inventoryms.command.aggregate;
+
+import enset.ma.inventoryms.command.commands.CreateProdCommande;
+import enset.ma.inventoryms.event.CreateProductEvent;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+import org.axonframework.commandhandling.CommandHandler;
+import org.axonframework.eventsourcing.EventSourcingHandler;
+import org.axonframework.modelling.command.AggregateIdentifier;
+import org.axonframework.modelling.command.AggregateLifecycle;
+import org.axonframework.spring.stereotype.Aggregate;
+
+@Aggregate
+@AllArgsConstructor @NoArgsConstructor
+public class ProductAgregate {
+    @AggregateIdentifier
+    private String productId;
+    @CommandHandler
+    public ProductAgregate(CreateProdCommande createProdCommande){
+        AggregateLifecycle.apply(new CreateProductEvent(
+                createProdCommande.id(),
+                createProdCommande.name(),
+                createProdCommande.price(),
+                createProdCommande.quantity(),
+                createProdCommande.category()
+        ));
+    }
+    @EventSourcingHandler
+    public void hanlercreateProdEvent(CreateProductEvent createProductEvent){
+        productId=createProductEvent.id();
+    }
+
+}

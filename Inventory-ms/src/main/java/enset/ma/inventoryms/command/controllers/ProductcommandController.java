@@ -1,0 +1,31 @@
+package enset.ma.inventoryms.command.controllers;
+
+import enset.ma.inventoryms.command.commands.CreateProdCommande;
+import enset.ma.inventoryms.command.dtos.ProductDto;
+import lombok.RequiredArgsConstructor;
+import org.axonframework.commandhandling.gateway.CommandGateway;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/inventory-ms/product")
+public class ProductcommandController {
+    private final CommandGateway commandGateway;
+
+    @PostMapping("/create")
+    public CompletableFuture<String>  createproduct(ProductDto productDto){
+        CompletableFuture<String> send = commandGateway.send(new CreateProdCommande(
+                UUID.randomUUID().toString(),
+                productDto.name(),
+                productDto.price(),
+                productDto.quantity(),
+                productDto.category()
+        ));
+        return send;
+    }
+}
