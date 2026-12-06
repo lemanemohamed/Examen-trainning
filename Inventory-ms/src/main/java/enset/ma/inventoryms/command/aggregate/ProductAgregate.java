@@ -1,8 +1,11 @@
 package enset.ma.inventoryms.command.aggregate;
 
+import com.google.api.SystemParameterRuleOrBuilder;
 import enset.ma.inventoryms.command.commands.CreateProdCommande;
+import enset.ma.inventoryms.command.commands.DeleteProdCommande;
 import enset.ma.inventoryms.command.commands.UpdateProdCommande;
 import enset.ma.inventoryms.event.CreateProductEvent;
+import enset.ma.inventoryms.event.DeleteProdEvent;
 import enset.ma.inventoryms.event.UpdateProdEvent;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -43,6 +46,13 @@ public class ProductAgregate {
     @EventSourcingHandler
     public void hanlerupdateProdEvent(UpdateProdEvent updateProductEvent){
         productId=updateProductEvent.id();
+    }
+    @CommandHandler
+    public void deleteprod(DeleteProdCommande deleteProdCommande){
+        AggregateLifecycle.apply(new DeleteProdEvent(deleteProdCommande.productId()));
+    }
+    @EventSourcingHandler
+    public void hanlerdeleteProdEvent(DeleteProdEvent deleteProdEvent ){
     }
 
 }
